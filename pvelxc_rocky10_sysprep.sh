@@ -68,11 +68,11 @@ dnf update -y
 echo ""
 log_info "Adding essential packages.."
 sleep 3
-dnf install -y openssh-server vim nano wget curl git unzip tar net-tools dnsutils bind-utils lsof htop
+dnf install -y openssh-server vim nano wget curl git unzip tar net-tools dnsutils bind-utils lsof # htop
 echo ""
 
 # Enabling SSH Server:
-systemctl enable -now sshd
+systemctl enable --now sshd
 
 # Check if the user ITADMIN exists
 #
@@ -103,7 +103,7 @@ systemctl stop rsyslog.service systemd-journald.service
 log_info "Clearing the primary systemd machine ID and linking the D-Bus ID to it..."
 truncate -s 0 /etc/machine-id
 rm -f /var/lib/dbus/machine-id
-ln -s /etc/machine-id /var/lib/dbus/machine-id
+# ln -s /etc/machine-id /var/lib/dbus/machine-id
 
 # Delete the existing SSH host keys so cloned VM/LXC do not share the same cryptographic fingerprint.
 log_info "Deleting existing SSH host keys..."
